@@ -25,9 +25,10 @@ const statusLabels: Record<QuoteStatus, string> = {
 };
 
 const renovationLabels: Record<QuoteType, string> = {
-  refresh: "Odświeżenie",
-  standard: "Standard",
-  complete: "Kompleksowy",
+  refresh: "Mycie i odświeżenie",
+  standard: "Korekta lakieru",
+  complete: "Pakiet premium",
+  interior: "Detailing wnętrza",
 };
 
 const periodLabels: Record<Period, string> = {
@@ -98,11 +99,12 @@ export default function CRMDashboard({ quotes }: Props) {
     rejected: 0,
   };
 
-  // Liczba wycen według rodzaju remontu.
+  // Liczba wycen według rodzaju pakietu detailingowego.
   const renovationCounts: Record<QuoteType, number> = {
     refresh: 0,
     standard: 0,
     complete: 0,
+    interior: 0,
   };
 
   for (const quote of filteredQuotes) {
@@ -283,7 +285,7 @@ export default function CRMDashboard({ quotes }: Props) {
       className="detail-panel"
       style={{ marginBottom: 24 }}
     >
-      <h2>Panel wyników ProRemont</h2>
+      <h2>Panel wyników NOVA DETAIL</h2>
 
       <p>
         Podsumowanie wycen zapisanych na Twoim koncie.
@@ -387,7 +389,7 @@ export default function CRMDashboard({ quotes }: Props) {
         ))}
       </div>
 
-      {/* STATUSY I RODZAJE REMONTÓW */}
+      {/* STATUSY I RODZAJE PAKIETÓW */}
       <div
         style={{
           display: "grid",
@@ -444,7 +446,7 @@ export default function CRMDashboard({ quotes }: Props) {
         </div>
 
         <div>
-          <h3>Rodzaje remontów</h3>
+          <h3>Pakiety detailingowe</h3>
 
           {renovationTypes.map((item) => (
             <div

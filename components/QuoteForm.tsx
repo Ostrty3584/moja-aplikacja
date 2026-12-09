@@ -37,9 +37,10 @@ type QuoteRow = {
 };
 
 const priceByType: Record<QuoteType, number> = {
-  refresh: 800,
-  standard: 1500,
-  complete: 2500,
+  refresh: 1200,
+  standard: 2200,
+  complete: 3500,
+  interior: 1800,
 };
 
 type BackupQuote = Omit<Quote, "id">;
@@ -90,11 +91,13 @@ export default function QuoteForm() {
   const getRenovationLabel = (type: QuoteType) => {
     switch (type) {
       case "refresh":
-        return "Odświeżenie";
+        return "Mycie i odświeżenie";
       case "complete":
-        return "Remont kompleksowy";
+        return "Pakiet premium + powłoka";
+      case "interior":
+        return "Detailing wnętrza";
       default:
-        return "Remont standardowy";
+        return "Korekta lakieru";
     }
   };
 
@@ -215,7 +218,7 @@ export default function QuoteForm() {
       return;
     }
 
-    const price = Math.round(parsedArea * pricePerMeter + (debrisRemoval ? 2_000 : 0));
+    const price = Math.round(parsedArea * pricePerMeter);
     setResult(price);
 
     const payload = {
@@ -226,7 +229,7 @@ export default function QuoteForm() {
       rooms: parsedRooms,
       type: renovationType,
       price,
-      debris_removal: debrisRemoval,
+      debris_removal: renovationType === "interior",
       status: "new",
       notes: selectedQuote?.notes ?? null,
       next_contact: selectedQuote?.nextContact ?? null,
@@ -307,13 +310,13 @@ export default function QuoteForm() {
       typeof backup !== "object" ||
       Array.isArray(backup) ||
       !("application" in backup) ||
-      backup.application !== "ProREmont" ||
+      (backup.application !== "NovaDetail" && backup.application !== "ProRemont" && backup.application !== "ProREmont") ||
       !("version" in backup) ||
       backup.version !== 1 ||
       !("quotes" in backup) ||
       !Array.isArray(backup.quotes)
     ) {
-      throw  new Error("Nieprawidłowy format  kopii ProRemont.");
+      throw new Error("Nieprawidłowy format kopii NOVA DETAIL.");
     }
     const rawQuotes: unknown[] = backup.quotes;
 
@@ -643,7 +646,6 @@ export default function QuoteForm() {
         rooms={rooms}
         email={email}
         phone={phone}
-        debrisRemoval={debrisRemoval}
         renovationType={renovationType}
         pricePerMeter={pricePerMeter}
         result={result}
@@ -653,7 +655,6 @@ export default function QuoteForm() {
         onRoomsChange={setRooms}
         onEmailChange={setEmail}
         onPhoneChange={setPhone}
-        onDebrisRemovalChange={setDebrisRemoval}
         onRenovationTypeChange={setRenovationType}
         onCalculate={handleCalculate}
         onCancel={clearForm}

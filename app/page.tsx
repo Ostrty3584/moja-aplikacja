@@ -1,7 +1,12 @@
 import Header from "../components/Header";
 import Services from "../components/Services";
 import QuoteForm from "../components/QuoteForm";
-import Auth from "../components/Auth";
+import DetailingGallery from "../components/DetailingGallery";
+import DetailingPackages from "../components/DetailingPackages";
+import Booking from "../components/Booking";
+import BeforeAfter from "../components/BeforeAfter";
+import Experience from "../components/Experience";
+import FaqContact from "../components/FaqContact";
 
 export default function Home() {
   return (
@@ -10,41 +15,47 @@ export default function Home() {
 
       <section className="hero-panel">
         <div className="hero-copy">
-          <span className="eyebrow">Remonty i wykończenia wnętrz</span>
-          <h1>Przestrzeń, w której dobrze się mieszka.</h1>
+          <span className="eyebrow">Studio detailingowe</span>
+          <h1>Samochód, który wygląda idealnie.</h1>
           <p>
-            Od pierwszego pomysłu do ostatniego detalu. Opowiedz nam o swoim
-            mieszkaniu, a przygotujemy przejrzystą, orientacyjną wycenę prac.
+            Korekta lakieru, zabezpieczenie i kompleksowe czyszczenie wnętrza.
+            Przygotujemy przejrzystą wycenę dopasowaną do Twojego pojazdu.
           </p>
 
           <div className="cta-row">
-            <a className="button-accent" href="#wycena">Oblicz koszt remontu <span aria-hidden="true">↘</span></a>
-            <a className="hero-text-link" href="#uslugi">Poznaj zakres prac</a>
+            <a className="button-accent" href="#wycena">Wyceń detailing <span aria-hidden="true">↘</span></a>
+            <a className="hero-text-link" href="#uslugi">Poznaj usługi</a>
           </div>
         </div>
 
         <div className="hero-aside" aria-label="Etapy współpracy">
-          <span className="hero-aside-label">Dobry remont. Dobry plan.</span>
+          <span className="hero-aside-label">Precyzja od początku</span>
           <div className="stat-card">
             <strong>01</strong>
-            <span>Poznajemy potrzeby</span>
+            <span>Oględziny i diagnoza lakieru</span>
           </div>
           <div className="stat-card">
             <strong>02</strong>
-            <span>Ustalamy zakres i budżet</span>
+            <span>Dobór pakietu i czasu realizacji</span>
           </div>
           <div className="stat-card">
             <strong>03</strong>
-            <span>Realizujemy z dbałością</span>
+            <span>Detailing i odbiór pojazdu</span>
           </div>
         </div>
       </section>
 
+      <DetailingGallery />
+      <DetailingPackages />
+      <Booking />
+      <BeforeAfter />
+      <Experience />
       <QuoteForm />
       <div id="uslugi">
         <Services />
       </div>
-      <Auth />
+      <FaqContact />
+      <a className="mobile-book-button" href="#rezerwacja">Umów wizytę <span aria-hidden="true">→</span></a>
     </main>
   );
 }

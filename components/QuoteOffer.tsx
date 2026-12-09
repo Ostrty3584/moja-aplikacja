@@ -21,9 +21,9 @@ export default function QuoteOffer({
     <section className="offer">
       <header className="offer-header">
         <div>
-          <span className="offer-brand-mark">PR /</span>
-          <h1>PROREMONT</h1>
-          <p>Remont zaplanowany z dobrym wyczuciem.</p>
+          <span className="offer-brand-mark">ND /</span>
+          <h1>NOVA DETAIL</h1>
+          <p>Car care wykonane z precyzją.</p>
         </div>
         <div className="offer-number">
           <strong>OFERTA</strong>
@@ -43,12 +43,12 @@ export default function QuoteOffer({
       </div>
 
       <div className="offer-section">
-        <h3>Zakres remontu</h3>
+        <h3>Zakres detailingowy</h3>
         <div className="offer-grid">
-          <div><span>Powierzchnia</span><strong>{quote.area} m²</strong></div>
-          <div><span>Liczba pomieszczeń</span><strong>{quote.rooms}</strong></div>
-          <div><span>Rodzaj remontu</span><strong>{getRenovationLabel(quote.type)}</strong></div>
-          <div><span>Wywóz gruzu</span><strong>{quote.debrisRemoval ? "Tak" : "Nie"}</strong></div>
+          <div><span>Wielkość pojazdu</span><strong>{quote.area} m</strong></div>
+          <div><span>Rocznik</span><strong>{quote.rooms}</strong></div>
+          <div><span>Pakiet detailingowy</span><strong>{getRenovationLabel(quote.type)}</strong></div>
+          <div><span>Detailing wnętrza</span><strong>{quote.debrisRemoval ? "Tak" : "Nie"}</strong></div>
         </div>
       </div>
 
@@ -57,11 +57,11 @@ export default function QuoteOffer({
           <span>Łączna wartość oferty</span>
           <strong>{quote.price.toLocaleString("pl-PL")} zł</strong>
         </div>
-        <p>Oferta ma charakter orientacyjny. Ostateczna cena może ulec zmianie po dokładnych oględzinach miejsca remontu.</p>
+        <p>Oferta ma charakter orientacyjny. Ostateczna cena może ulec zmianie po dokładnej diagnozie lakieru i oględzinach pojazdu.</p>
       </div>
 
       <footer className="offer-footer">
-        <p>Dziękujemy za zainteresowanie ofertą PROREMONT.</p>
+        <p>Dziękujemy za zainteresowanie ofertą NOVA DETAIL.</p>
         <p>Oferta ważna 14 dni od daty wystawienia.</p>
       </footer>
 

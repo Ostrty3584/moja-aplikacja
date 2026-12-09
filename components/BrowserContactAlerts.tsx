@@ -23,7 +23,7 @@ export default function BrowserContactAlerts({ quotes }: BrowserContactAlertsPro
       return false;
     }
 
-    return window.localStorage.getItem("proremont-contact-alerts") === "on";
+    return window.localStorage.getItem("nova-detail-contact-alerts") === "on";
   });
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">(() => {
     if (typeof window === "undefined" || !("Notification" in window)) {
@@ -58,13 +58,13 @@ export default function BrowserContactAlerts({ quotes }: BrowserContactAlertsPro
     if (!("Notification" in window) || !window.isSecureContext) return;
     if (counts.overdue === 0 && counts.dueToday === 0) return;
 
-    const key = `proremont-contact-alert-${today}`;
+    const key = `nova-detail-contact-alert-${today}`;
     if (window.sessionStorage.getItem(key) === "sent") return;
 
     try {
-      const notification = new Notification("ProRemont — przypomnienie", {
+      const notification = new Notification("NOVA DETAIL — przypomnienie", {
         body: `Zaległe kontakty: ${counts.overdue}. Na dziś: ${counts.dueToday}.`,
-        tag: "proremont-contacts",
+        tag: "nova-detail-contacts",
       });
 
       notification.onclick = () => {
@@ -93,7 +93,7 @@ export default function BrowserContactAlerts({ quotes }: BrowserContactAlertsPro
         return;
       }
 
-      window.localStorage.setItem("proremont-contact-alerts", "on");
+        window.localStorage.setItem("nova-detail-contact-alerts", "on");
       setEnabled(true);
     } catch {
       setError("Nie udało się włączyć powiadomień.");
@@ -101,7 +101,7 @@ export default function BrowserContactAlerts({ quotes }: BrowserContactAlertsPro
   }
 
   function disableAlerts() {
-    window.localStorage.setItem("proremont-contact-alerts", "off");
+    window.localStorage.setItem("nova-detail-contact-alerts", "off");
     setEnabled(false);
     setError("");
   }

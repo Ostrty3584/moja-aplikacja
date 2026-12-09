@@ -50,12 +50,12 @@ export default function QuoteDetails({
         </article>
         <article className="detail-block">
           <span className="detail-index">02</span>
-          <h3>Zakres remontu</h3>
+          <h3>Zakres detailingowy</h3>
           <dl>
-            <div><dt>Powierzchnia</dt><dd>{quote.area} m²</dd></div>
-            <div><dt>Pomieszczenia</dt><dd>{quote.rooms}</dd></div>
-            <div><dt>Rodzaj prac</dt><dd>{getRenovationLabel(quote.type)}</dd></div>
-            <div><dt>Wywóz gruzu</dt><dd>{quote.debrisRemoval ? "Uwzględniony" : "Nie"}</dd></div>
+            <div><dt>Wielkość pojazdu</dt><dd>{quote.area} m</dd></div>
+            <div><dt>Rocznik</dt><dd>{quote.rooms}</dd></div>
+            <div><dt>Pakiet</dt><dd>{getRenovationLabel(quote.type)}</dd></div>
+            <div><dt>Detailing wnętrza</dt><dd>{quote.debrisRemoval ? "Uwzględniony" : "Nie"}</dd></div>
           </dl>
           <p className="detail-price">{quote.price.toLocaleString("pl-PL")} <span>zł</span></p>
         </article>

@@ -87,8 +87,8 @@ function exportQuotesToCSV() {
     "Klient",
     "Email",
     "Telefon",
-    "Powierzchnia (m2)",
-    "Rodzaj remontu",
+    "Wielkość pojazdu (m)",
+    "Pakiet detailingowy",
     "Cena (PLN)",
     "Status",
     "Data utworzenia",
@@ -126,7 +126,7 @@ function exportQuotesToCSV() {
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = "proremont-wyceny.csv";
+    link.download = "nova-detail-wyceny.csv";
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -136,7 +136,7 @@ function exportQuotesToCSV() {
 
 function downloadBackup() {
   const backup = {
-    application: "ProRemont",
+    application: "NovaDetail",
     version: 1,
     exportedAt: new Date().toISOString(),
     quotes: acceptedQuotes,
@@ -155,7 +155,7 @@ link.href = url;
 
 const date = new Date().toLocaleDateString("sv-SE");
 
-link.download = `proremont-backup-${date}.json`;
+link.download = `nova-detail-backup-${date}.json`;
 
 document.body.appendChild(link);
 link.click();

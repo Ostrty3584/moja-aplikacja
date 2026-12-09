@@ -125,7 +125,7 @@ export default function ChangePassword() {
         </div>
 
         <p className="password-dialog-description">
-          Ustaw nowe, bezpieczne hasło do swojego konta ProRemont.
+          Ustaw nowe, bezpieczne hasło do swojego konta NOVA DETAIL.
         </p>
 
         <form className="password-form" onSubmit={handleChangePassword}>

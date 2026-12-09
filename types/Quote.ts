@@ -1,7 +1,8 @@
 export type QuoteType =
     | "refresh"
     | "standard"
-    | "complete";
+    | "complete"
+    | "interior";
 
 export type QuoteStatus =
     | "new"

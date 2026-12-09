@@ -13,8 +13,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PROREMONT | Remonty i wykończenia",
-  description: "Zapoznaj się z zakresem prac PROREMONT i oblicz orientacyjny koszt remontu.",
+  title: "NOVA DETAIL | Studio detailingowe",
+  description: "Profesjonalny detailing samochodowy, korekta lakieru, detailing wnętrza i zabezpieczenia ceramiczne.",
+  openGraph: {
+    title: "NOVA DETAIL | Studio detailingowe",
+    description: "Korekta lakieru, detailing wnętrza i trwałe zabezpieczenia.",
+    type: "website",
+    locale: "pl_PL",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

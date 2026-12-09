@@ -6,7 +6,6 @@ type QuoteCalculatorProps = {
   rooms: string;
   email: string;
   phone: string;
-  debrisRemoval: boolean;
   renovationType: QuoteType;
   pricePerMeter: number;
   result: number | null;
@@ -16,7 +15,6 @@ type QuoteCalculatorProps = {
   onRoomsChange: (value: string) => void;
   onEmailChange: (value: string) => void;
   onPhoneChange: (value: string) => void;
-  onDebrisRemovalChange: (value: boolean) => void;
   onRenovationTypeChange: (value: QuoteType) => void;
   onCalculate: () => void;
   onCancel: () => void;
@@ -28,7 +26,6 @@ export default function QuoteCalculator({
   rooms,
   email,
   phone,
-  debrisRemoval,
   renovationType,
   pricePerMeter,
   result,
@@ -38,7 +35,6 @@ export default function QuoteCalculator({
   onRoomsChange,
   onEmailChange,
   onPhoneChange,
-  onDebrisRemovalChange,
   onRenovationTypeChange,
   onCalculate,
   onCancel,
@@ -48,7 +44,7 @@ export default function QuoteCalculator({
       <div className="section-heading">
         <div>
           <span className="eyebrow">Kalkulator kosztów</span>
-          <h2>Porozmawiajmy o remoncie</h2>
+          <h2>Wyceń swój samochód</h2>
         </div>
         <span className="step-mark">01 / 03</span>
       </div>
@@ -71,37 +67,33 @@ export default function QuoteCalculator({
           <input type="tel" autoComplete="tel" value={phone} onChange={(event) => onPhoneChange(event.target.value)} placeholder="000 000 000" />
         </label>
         <label className="field">
-          <span>Powierzchnia</span>
+          <span>Wielkość pojazdu</span>
           <span className="input-with-unit">
-            <input type="number" min="1" value={area} onChange={(event) => onAreaChange(event.target.value)} placeholder="65" />
-            <span>m²</span>
+            <input type="number" min="1" value={area} onChange={(event) => onAreaChange(event.target.value)} placeholder="4" />
+            <span>m</span>
           </span>
         </label>
         <label className="field">
-          <span>Liczba pomieszczeń</span>
-          <input type="number" min="1" value={rooms} onChange={(event) => onRoomsChange(event.target.value)} placeholder="3" />
+          <span>Rocznik pojazdu</span>
+          <input type="number" min="1950" value={rooms} onChange={(event) => onRoomsChange(event.target.value)} placeholder="2024" />
         </label>
         <label className="field">
-          <span>Zakres prac</span>
+          <span>Pakiet detailingowy</span>
           <select value={renovationType} onChange={(event) => onRenovationTypeChange(event.target.value as QuoteType)}>
-            <option value="refresh">Odświeżenie</option>
-            <option value="standard">Remont standardowy</option>
-            <option value="complete">Remont kompleksowy</option>
+            <option value="refresh">Mycie i odświeżenie</option>
+            <option value="standard">Korekta lakieru</option>
+            <option value="complete">Pakiet premium + powłoka</option>
+            <option value="interior">Detailing wnętrza</option>
           </select>
         </label>
       </div>
 
-      <label className="check-field">
-        <input type="checkbox" checked={debrisRemoval} onChange={(event) => onDebrisRemovalChange(event.target.checked)} />
-        <span><strong>Wywóz gruzu</strong><small>Dodaj usługę do orientacyjnej wyceny: 2 000 zł</small></span>
-      </label>
-
       <div className="quote-submit-row">
-        <div className="quote-estimate" aria-live="polite">
-          <span>Szacunkowa stawka</span>
-          <strong>{pricePerMeter.toLocaleString("pl-PL")} <small>zł / m²</small></strong>
-          {result !== null && <span className="estimate-result">Ostatnia wycena: {result.toLocaleString("pl-PL")} zł</span>}
-        </div>
+        {result !== null && (
+          <div className="quote-estimate" aria-live="polite">
+            <span className="estimate-result">Ostatnia wycena: {result.toLocaleString("pl-PL")} zł</span>
+          </div>
+        )}
         <div className="cta-row">
           <button type="button" className="button-accent" onClick={onCalculate}>
             {editingId !== null ? "Zapisz zmiany" : "Oblicz wycenę"}
@@ -110,7 +102,6 @@ export default function QuoteCalculator({
           {editingId !== null && <button type="button" className="button-secondary" onClick={onCancel}>Anuluj</button>}
         </div>
       </div>
-      <small className="quote-disclaimer">Wycena ma charakter orientacyjny i nie stanowi oferty handlowej.</small>
     </section>
   );
 }

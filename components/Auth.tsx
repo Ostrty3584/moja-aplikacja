@@ -171,6 +171,11 @@ export default function Auth() {
     // WYLOGOWANIE
     // =========================
 
+    function closeDialog() {
+        const dialog = document.activeElement?.closest("dialog") as HTMLDialogElement | null;
+        dialog?.close();
+    }
+
     async function logout() {
         const { error } =
             await supabase.auth.signOut();
@@ -194,7 +199,8 @@ export default function Auth() {
 
     if (user) {
         return (
-            <section className="auth-panel">
+            <section className="auth-panel auth-modal-panel">
+                <button type="button" className="auth-modal-close" onClick={closeDialog} aria-label="Zamknij">×</button>
                 <div className="section-heading">
                     <div>
                         <span className="eyebrow">Panel klienta</span>
@@ -228,7 +234,8 @@ export default function Auth() {
     // =========================
 
     return (
-        <section className="auth-panel">
+        <section className="auth-panel auth-modal-panel">
+            <button type="button" className="auth-modal-close" onClick={closeDialog} aria-label="Zamknij">×</button>
             <div className="section-heading">
                 <div>
                     <span className="eyebrow">Panel klienta</span>
@@ -266,7 +273,7 @@ export default function Auth() {
                 type="button"
                 onClick={register}
             >
-                Załóż konto
+                Zarejestruj się
             </button>
 
             <button
