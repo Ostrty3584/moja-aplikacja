@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const slides = [
@@ -66,7 +67,7 @@ export default function DetailingGallery() {
             key={slide.title}
             aria-hidden={index !== activeSlide}
           >
-            <img src={slide.image} alt={slide.title} />
+            <Image src={slide.image} alt={slide.title} fill sizes="(max-width: 640px) 100vw, 1200px" priority={index === 0} />
             <div className="gallery-overlay" />
             <div className="gallery-caption">
               <span>{slide.label}</span>

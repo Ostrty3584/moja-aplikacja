@@ -6,6 +6,8 @@ type QuoteCalculatorProps = {
   rooms: string;
   email: string;
   phone: string;
+  vehicleModel: string;
+  paintCondition: string;
   renovationType: QuoteType;
   pricePerMeter: number;
   result: number | null;
@@ -15,6 +17,8 @@ type QuoteCalculatorProps = {
   onRoomsChange: (value: string) => void;
   onEmailChange: (value: string) => void;
   onPhoneChange: (value: string) => void;
+  onVehicleModelChange: (value: string) => void;
+  onPaintConditionChange: (value: string) => void;
   onRenovationTypeChange: (value: QuoteType) => void;
   onCalculate: () => void;
   onCancel: () => void;
@@ -26,6 +30,8 @@ export default function QuoteCalculator({
   rooms,
   email,
   phone,
+  vehicleModel,
+  paintCondition,
   renovationType,
   pricePerMeter,
   result,
@@ -35,6 +41,8 @@ export default function QuoteCalculator({
   onRoomsChange,
   onEmailChange,
   onPhoneChange,
+  onVehicleModelChange,
+  onPaintConditionChange,
   onRenovationTypeChange,
   onCalculate,
   onCancel,
@@ -65,6 +73,18 @@ export default function QuoteCalculator({
         <label className="field">
           <span>Numer telefonu</span>
           <input type="tel" autoComplete="tel" value={phone} onChange={(event) => onPhoneChange(event.target.value)} placeholder="000 000 000" />
+        </label>
+        <label className="field">
+          <span>Marka i model</span>
+          <input value={vehicleModel} onChange={(event) => onVehicleModelChange(event.target.value)} placeholder="np. BMW 330i" />
+        </label>
+        <label className="field">
+          <span>Stan lakieru</span>
+          <select value={paintCondition} onChange={(event) => onPaintConditionChange(event.target.value)}>
+            <option>Dobry</option>
+            <option>Średni — zarysowania</option>
+            <option>Zły — matowy lub uszkodzony</option>
+          </select>
         </label>
         <label className="field">
           <span>Wielkość pojazdu</span>

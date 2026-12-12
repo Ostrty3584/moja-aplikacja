@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#090909"/>
+  <path d="M92 340 180 122h92l88 218h-78l-16-47H181l-17 47H92Zm116-114h42l-21-65-21 65Z" fill="#ff3b30"/>
+  <path d="M316 122h104v218H316z" fill="#f3f3f1" opacity="0.08"/>
+  <text x="320" y="270" fill="#ff3b30" font-family="Arial" font-size="88" font-weight="700">ND</text>
+</svg>

@@ -54,6 +54,8 @@ export default function QuoteDetails({
           <dl>
             <div><dt>Wielkość pojazdu</dt><dd>{quote.area} m</dd></div>
             <div><dt>Rocznik</dt><dd>{quote.rooms}</dd></div>
+            <div><dt>Marka i model</dt><dd>{quote.vehicleModel || "Nie podano"}</dd></div>
+            <div><dt>Stan lakieru</dt><dd>{quote.paintCondition || "Nie podano"}</dd></div>
             <div><dt>Pakiet</dt><dd>{getRenovationLabel(quote.type)}</dd></div>
             <div><dt>Detailing wnętrza</dt><dd>{quote.debrisRemoval ? "Uwzględniony" : "Nie"}</dd></div>
           </dl>

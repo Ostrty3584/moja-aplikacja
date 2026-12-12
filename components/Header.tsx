@@ -49,10 +49,13 @@ export default function Header() {
                     {user ? (
                         <>
                             <span className="header-account">{user.email}</span>
+                            <a className="header-account-button" href="/konto">Moje wizyty</a>
+                            <a className="header-account-button" href="/admin">Panel</a>
                             <button type="button" className="header-account-button" onClick={logout}>Wyloguj</button>
                         </>
                     ) : (
                         <>
+                            <a className="header-status-link" href="/status">Status wizyty</a>
                             <button type="button" className="header-login-button" onClick={openAuth}>Zaloguj się</button>
                             <button type="button" className="header-register-button" onClick={openAuth}>Zarejestruj się</button>
                         </>

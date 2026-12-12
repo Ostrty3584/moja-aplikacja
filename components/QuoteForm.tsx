@@ -1,23 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import type { Quote, QuoteStatus, QuoteType } from "../types/Quote";
 import { supabase } from "../lib/supabase";
-import CRMNotifications from "./CRMNotifications";
 import QuoteHistory, { type SortOption, type StatusFilter } from "./QuoteHistory";
 import QuoteCalculator from "./QuoteCalculator";
 import QuoteDetails from "./QuoteDetails";
 import QuoteOffer from "./QuoteOffer";
-import CRMDashboard from "./CRMDashboard";
-
-const BrowserContactAlerts = dynamic(
-  () => import("./BrowserContactAlerts"),
-  {
-    ssr: false,
-    loading: () => <p>Ładowanie powiadomień...</p>,
-  }
-);
 
 type QuoteRow = {
   id: number;
@@ -29,6 +18,8 @@ type QuoteRow = {
   type: string;
   price: number;
   debris_removal?: boolean | null;
+  vehicle_model?: string | null;
+  paint_condition?: string | null;
   created_at: string;
   status: string;
   notes?: string | null;
@@ -56,6 +47,8 @@ function mapQuote(row: QuoteRow): Quote {
     type: row.type as QuoteType,
     price: Number(row.price),
     debrisRemoval: Boolean(row.debris_removal),
+    vehicleModel: row.vehicle_model ?? null,
+    paintCondition: row.paint_condition ?? null,
     created_at: row.created_at,
     status: row.status as QuoteStatus,
     notes: row.notes ?? null,
@@ -70,7 +63,8 @@ export default function QuoteForm() {
   const [rooms, setRooms] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [debrisRemoval, setDebrisRemoval] = useState(false);
+  const [vehicleModel, setVehicleModel] = useState("");
+  const [paintCondition, setPaintCondition] = useState("Dobry");
   const [result, setResult] = useState<number | null>(null);
   const [renovationType, setRenovationType] = useState<QuoteType>("standard");
   const [quotes, setQuotes] = useState<Quote[]>([]);
@@ -137,7 +131,8 @@ export default function QuoteForm() {
     setRooms("");
     setEmail("");
     setPhone("");
-    setDebrisRemoval(false);
+    setVehicleModel("");
+    setPaintCondition("Dobry");
     setRenovationType("standard");
     setEditingId(null);
     setResult(null);
@@ -210,6 +205,7 @@ export default function QuoteForm() {
       !name.trim() ||
       !email.trim() ||
       !phone.trim() ||
+      !vehicleModel.trim() ||
       !Number.isFinite(parsedArea) ||
       parsedArea <= 0 ||
       !Number.isFinite(parsedRooms) ||
@@ -230,6 +226,8 @@ export default function QuoteForm() {
       type: renovationType,
       price,
       debris_removal: renovationType === "interior",
+      vehicle_model: vehicleModel.trim() || null,
+      paint_condition: paintCondition,
       status: "new",
       notes: selectedQuote?.notes ?? null,
       next_contact: selectedQuote?.nextContact ?? null,
@@ -532,7 +530,8 @@ export default function QuoteForm() {
     setRooms(String(quote.rooms));
     setEmail(quote.email);
     setPhone(quote.phone);
-    setDebrisRemoval(quote.debrisRemoval);
+    setVehicleModel(quote.vehicleModel ?? "");
+    setPaintCondition(quote.paintCondition ?? "Dobry");
     setRenovationType(quote.type);
     setResult(quote.price);
     setShowOffer(false);
@@ -636,16 +635,14 @@ export default function QuoteForm() {
 
   return (
     <div className="quote-form-shell">
-      <CRMDashboard quotes={quotes} />
-      <CRMNotifications quotes={quotes} onSelect={handleSelect} />
-      <BrowserContactAlerts quotes={quotes} />
-
       <QuoteCalculator
         name={name}
         area={area}
         rooms={rooms}
         email={email}
         phone={phone}
+        vehicleModel={vehicleModel}
+        paintCondition={paintCondition}
         renovationType={renovationType}
         pricePerMeter={pricePerMeter}
         result={result}
@@ -655,6 +652,8 @@ export default function QuoteForm() {
         onRoomsChange={setRooms}
         onEmailChange={setEmail}
         onPhoneChange={setPhone}
+        onVehicleModelChange={setVehicleModel}
+        onPaintConditionChange={setPaintCondition}
         onRenovationTypeChange={setRenovationType}
         onCalculate={handleCalculate}
         onCancel={clearForm}

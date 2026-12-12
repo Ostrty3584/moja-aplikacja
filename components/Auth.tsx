@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 import ChangePassword from "./ChangePassword";
@@ -176,6 +176,30 @@ export default function Auth() {
         dialog?.close();
     }
 
+    async function resetPassword() {
+        setMessage("");
+
+        const normalizedEmail = email.trim();
+
+        if (!normalizedEmail) {
+            setMessage("Podaj e-mail, na który chcesz otrzymać link resetujący.");
+            return;
+        }
+
+        const redirectUrl = `${window.location.origin}/`; 
+
+        const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
+            redirectTo: redirectUrl,
+        });
+
+        if (error) {
+            setMessage(`Nie udało się wysłać linku resetującego: ${error.message}`);
+            return;
+        }
+
+        setMessage("Link do ustawienia nowego hasła został wysłany na podany e-mail.");
+    }
+
     async function logout() {
         const { error } =
             await supabase.auth.signOut();
@@ -243,45 +267,62 @@ export default function Auth() {
                 </div>
             </div>
 
-            <input
-                type="email"
-                placeholder="E-mail"
-                value={email}
-                onChange={(e) =>
-                    setEmail(
-                        e.target.value
-                    )
-                }
-            />
-
-            <input
-                type="password"
-                placeholder="Hasło"
-                value={password}
-                onChange={(e) =>
-                    setPassword(
-                        e.target.value
-                    )
-                }
-            />
-
-            {message && (
-                <p>{message}</p>
-            )}
-
-            <button
-                type="button"
-                onClick={register}
+            <form
+                className="auth-modal-form"
+                onSubmit={(event: FormEvent<HTMLFormElement>) => {
+                    event.preventDefault();
+                    void login();
+                }}
             >
-                Zarejestruj się
-            </button>
+                <input
+                    type="email"
+                    autoComplete="email"
+                    placeholder="E-mail"
+                    value={email}
+                    onChange={(e) =>
+                        setEmail(
+                            e.target.value
+                        )
+                    }
+                />
 
-            <button
-                type="button"
-                onClick={login}
-            >
-                Zaloguj się
-            </button>
+                <input
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Hasło"
+                    value={password}
+                    onChange={(e) =>
+                        setPassword(
+                            e.target.value
+                        )
+                    }
+                />
+
+                {message && (
+                    <p>{message}</p>
+                )}
+
+                <button
+                    type="button"
+                    className="auth-forgot-password"
+                    onClick={resetPassword}
+                >
+                    Nie pamiętam hasła
+                </button>
+
+                <button
+                    type="button"
+                    onClick={register}
+                >
+                    Zarejestruj się
+                </button>
+
+                <button
+                    type="submit"
+                >
+                    Zaloguj się
+                </button>
+            </form>
         </section>
     );
 }

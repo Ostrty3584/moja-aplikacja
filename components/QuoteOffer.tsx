@@ -47,6 +47,8 @@ export default function QuoteOffer({
         <div className="offer-grid">
           <div><span>Wielkość pojazdu</span><strong>{quote.area} m</strong></div>
           <div><span>Rocznik</span><strong>{quote.rooms}</strong></div>
+          <div><span>Marka i model</span><strong>{quote.vehicleModel || "Nie podano"}</strong></div>
+          <div><span>Stan lakieru</span><strong>{quote.paintCondition || "Nie podano"}</strong></div>
           <div><span>Pakiet detailingowy</span><strong>{getRenovationLabel(quote.type)}</strong></div>
           <div><span>Detailing wnętrza</span><strong>{quote.debrisRemoval ? "Tak" : "Nie"}</strong></div>
         </div>

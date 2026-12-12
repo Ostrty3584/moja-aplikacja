@@ -7,6 +7,8 @@ import Booking from "../components/Booking";
 import BeforeAfter from "../components/BeforeAfter";
 import Experience from "../components/Experience";
 import FaqContact from "../components/FaqContact";
+import TrustSection from "../components/TrustSection";
+import StudioMapAndGallery from "../components/StudioMapAndGallery";
 
 export default function Home() {
   return (
@@ -16,14 +18,13 @@ export default function Home() {
       <section className="hero-panel">
         <div className="hero-copy">
           <span className="eyebrow">Studio detailingowe</span>
-          <h1>Samochód, który wygląda idealnie.</h1>
+          <h1>Detailing. Lakier w idealnej głębi.</h1>
           <p>
-            Korekta lakieru, zabezpieczenie i kompleksowe czyszczenie wnętrza.
-            Przygotujemy przejrzystą wycenę dopasowaną do Twojego pojazdu.
+            Korekta lakieru, czyszczenie wnętrza i zabezpieczenia premium.
           </p>
 
           <div className="cta-row">
-            <a className="button-accent" href="#wycena">Wyceń detailing <span aria-hidden="true">↘</span></a>
+            <a className="button-accent" href="#rezerwacja">Umów detailing <span aria-hidden="true">→</span></a>
             <a className="hero-text-link" href="#uslugi">Poznaj usługi</a>
           </div>
         </div>
@@ -46,10 +47,12 @@ export default function Home() {
       </section>
 
       <DetailingGallery />
+      <TrustSection />
       <DetailingPackages />
       <Booking />
       <BeforeAfter />
       <Experience />
+      <StudioMapAndGallery />
       <QuoteForm />
       <div id="uslugi">
         <Services />

@@ -20,6 +20,8 @@ export type Quote = {
     type: QuoteType;
     price: number;
     debrisRemoval: boolean;
+    vehicleModel?: string | null;
+    paintCondition?: string | null;
     created_at: string;
     status: QuoteStatus;
     notes: string | null;
