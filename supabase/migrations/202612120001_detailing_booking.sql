@@ -13,12 +13,24 @@ create table if not exists public.bookings (
   vehicle_model text,
   paint_condition text,
   message text,
+  internal_notes text,
+  estimated_cost numeric(10,2),
+  paid_amount numeric(10,2) not null default 0,
   privacy_consent boolean not null default false,
   notification_consent boolean not null default false,
   user_id uuid references auth.users(id),
   status text not null default 'new',
   created_at timestamptz not null default timezone('utc', now())
 );
+
+alter table public.bookings
+  add column if not exists preferred_time text,
+  add column if not exists internal_notes text,
+  add column if not exists estimated_cost numeric(10,2),
+  add column if not exists paid_amount numeric(10,2) not null default 0,
+  add column if not exists privacy_consent boolean not null default false,
+  add column if not exists notification_consent boolean not null default false,
+  add column if not exists user_id uuid references auth.users(id);
 
 alter table public.bookings enable row level security;
 
